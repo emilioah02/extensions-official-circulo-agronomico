@@ -1,0 +1,43 @@
+schema_version: "1.0"
+name: circulo-agronomico
+version: 1.0.0
+publisher: agromeda
+display_name:
+  es: Círculo Agronómico
+  en: Agronomic Circle
+description:
+  es: Visualizador de cultivos por familia botánica con perfil agronómico, fenología, parámetros y compatibilidad con tu sistema.
+  en: Crop browser by botanical family with agronomic profile, phenology, parameters and system compatibility.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-circulo-agronomico
+categories: [knowledge, phytotechnics]
+applies_to:
+  systems: ["*"]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions:
+  - read:active_parcel
+  - read:milpa_history
+  - ai_chat:context
+  - storage:local
+pricing:
+  model: free
+contributes:
+  sidebar_entries:
+    - id: circle_main
+      label: { es: Círculo agronómico, en: Agronomic circle }
+      icon: hub
+      route: /circulo-agronomico
+      order: 80
+  screens:
+    - id: circle_browser
+      route: /circulo-agronomico
+      runtime: declarative
+      entry: ui/browser.yaml
+    - id: circle_detail
+      route: /circulo-agronomico/cultivo/:cropId
+      runtime: declarative
+      entry: ui/detail.yaml
+  milpa_topics:
+    - knowledge/familias-botanicas.milpa-pack.yaml
+    - knowledge/compatibilidad-sistemas.milpa-pack.yaml
